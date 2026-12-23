@@ -1,0 +1,14 @@
+msgid ""
+msgstr "Project-Id-Version: simple-login-modal 1.0.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Close"
+msgstr ""
+
+msgid "Forgot password?"
+msgstr ""
+
+msgid "Open login page"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""

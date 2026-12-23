@@ -1,4 +1,4 @@
-# CMR Modal Login
+# Simple Login Modal
 
 Show a login dialog with a standard login link fallback.
 
@@ -8,7 +8,7 @@ Show a login dialog with a standard login link fallback.
 
 Inserta `[cmr_login label="Entrar"]` en un bloque de shortcode. Prueba como visitante. Al iniciar sesión desaparece.
 
-Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/cmr-modal-login/`. No requiere compilación. Prueba primero en una web aislada.
+Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/simple-login-modal/`. No requiere compilación. Prueba primero en una web aislada.
 
 ## Usage and limitations
 
@@ -16,7 +16,7 @@ Insert [cmr_login] or [cmr_login label="Access"]. Visitors can reset their passw
 
 ## Distribución
 
-La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **cmr-modal-login**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
+La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **simple-login-modal**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
 
 ## Verificación
 

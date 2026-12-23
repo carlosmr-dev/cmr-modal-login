@@ -1,4 +1,4 @@
-=== CMR Modal Login ===
+=== Simple Login Modal ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: login, modal, authentication
