@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Simple Login Modal
  * Description: Show a login dialog with a standard login link fallback.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Carlos Martínez Romero
@@ -18,8 +18,10 @@ namespace CarlosMR\cmr_modal_login;
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
-    // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'simple-login-modal', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    // WordPress 6.8+ discovers Domain Path. Older standalone ZIPs need an es_ES fallback.
+    if ( version_compare( get_bloginfo( 'version' ), '6.8', '>=' ) || 'es_ES' !== determine_locale() ) return;
+    if ( is_textdomain_loaded( 'simple-login-modal' ) || is_readable( WP_LANG_DIR . '/plugins/simple-login-modal-es_ES.mo' ) ) return;
+    load_textdomain( 'simple-login-modal', __DIR__ . '/languages/simple-login-modal-es_ES.mo' );
 }, 0 );
 
 add_shortcode( 'cmr_login', static function ( $atts ) {
@@ -27,7 +29,7 @@ add_shortcode( 'cmr_login', static function ( $atts ) {
     $id = wp_unique_id( 'cmr-login-' );
     $url = is_singular() ? get_permalink( get_queried_object_id() ) : home_url( '/' );
     $label = $atts['label'] ?? __('Sign in', 'simple-login-modal');
-    wp_enqueue_script( 'cmr-modal-login', plugins_url( 'dialog.js', __FILE__ ), array(), '1.0.0', true );
+    wp_enqueue_script( 'cmr-modal-login', plugins_url( 'dialog.js', __FILE__ ), array(), '1.0.1', true );
     $form = wp_login_form( array(
         'echo' => false, 'redirect' => $url, 'form_id' => $id . '-form',
         'id_username' => $id . '-user', 'id_password' => $id . '-password',
