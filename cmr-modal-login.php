@@ -1,0 +1,41 @@
+<?php
+/**
+ * Plugin Name: CMR Modal Login
+ * Description: Show a login dialog with a standard login link fallback.
+ * Version: 1.0.0
+ * Requires at least: 6.0
+ * Requires PHP: 7.4
+ * Author: Carlos Martínez Romero
+ * Author URI: https://carlosmr.com
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: cmr-modal-login
+ * Domain Path: /languages
+ */
+
+namespace CarlosMR\cmr_modal_login;
+
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'init', static function () {
+    // Bundled Spanish translations also work in standalone ZIP installs.
+    load_plugin_textdomain( 'cmr-modal-login', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}, 0 );
+
+add_shortcode( 'cmr_login', static function ( $atts ) {
+    if ( is_user_logged_in() ) return '';
+    $id = wp_unique_id( 'cmr-login-' );
+    $url = is_singular() ? get_permalink( get_queried_object_id() ) : home_url( '/' );
+    $label = $atts['label'] ?? __('Sign in', 'cmr-modal-login');
+    wp_enqueue_script( 'cmr-modal-login', plugins_url( 'dialog.js', __FILE__ ), array(), '1.0.0', true );
+    $form = wp_login_form( array(
+        'echo' => false, 'redirect' => $url, 'form_id' => $id . '-form',
+        'id_username' => $id . '-user', 'id_password' => $id . '-password',
+        'id_remember' => $id . '-remember', 'id_submit' => $id . '-submit',
+    ) );
+    return '<a data-cmr-dialog="' . esc_attr( $id ) . '" href="' . esc_url( wp_login_url( $url ) ) . '">' . esc_html( $label ) . '</a>'
+        . '<dialog class="cmr-login" id="' . esc_attr( $id ) . '" aria-label="' . esc_attr( $label ) . '" style="box-sizing:border-box;width:min(24rem,90vw);overflow-wrap:anywhere;border:0;border-radius:12px;padding:1.5rem">'
+        . '<form method="dialog"><button style="float:right" aria-label="' . esc_attr( __('Close', 'cmr-modal-login') ) . '">×</button></form><h2>' . esc_html( $label ) . '</h2>'
+        . $form . '<p><a href="' . esc_url( wp_lostpassword_url( $url ) ) . '">' . esc_html( __('Forgot password?', 'cmr-modal-login') ) . '</a></p>'
+        . '<a href="' . esc_url( wp_login_url( $url ) ) . '">' . esc_html( __('Open login page', 'cmr-modal-login') ) . '</a></dialog>';
+} );
